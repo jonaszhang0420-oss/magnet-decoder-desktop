@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>磁力链接解码器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ══════════ 顶部标题栏 ══════════ -->
+    <header class="app-header">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon128.png" alt="">
+        <div class="brand-text">
+          <h1>磁力链接解码器</h1>
+          <p>离线解析 BitTorrent v1、v2 与混合链接</p>
+        </div>
+      </div>
+      <button type="button" class="icon-btn" id="btn-clear-all" title="清空输入与结果">重置</button>
+    </header>
+
+    <main class="app-main">
+      <div class="workspace">
+
+      <!-- ══════════ 板块 1：输入区 ══════════ -->
+      <section class="panel" id="panel-input">
+        <div class="panel-head">
+          <h2>输入磁力链接</h2>
+          <span class="panel-hint">支持 magnet:?xt=urn:btih:... 或直接粘贴 40 位 info hash</span>
+        </div>
+
+        <label class="sr-only" for="magnet-input">磁力链接输入框</label>
+        <textarea
+          id="magnet-input"
+          class="magnet-textarea"
+          rows="4"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="在此粘贴磁力链接，例如：&#10;magnet:?xt=urn:btih:c12fe1c06bba254a9dc9f519b335aa7c1367a88a&dn=文件名&tr=udp://tracker.opentrackr.org:1337/announce"></textarea>
+
+        <div class="input-toolbar">
+          <div class="toolbar-left">
+            <button type="button" class="btn btn-primary" id="btn-decode">解码</button>
+            <button type="button" class="btn btn-ghost" id="btn-paste" title="从剪贴板粘贴">粘贴</button>
+            <button type="button" class="btn btn-ghost" id="btn-clear-input">清空</button>
+          </div>
+          <div class="toolbar-right">
+            <label class="toggle">
+              <input type="checkbox" id="auto-decode" checked>
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              <span class="toggle-label">自动解码</span>
+            </label>
+          </div>
+        </div>
+
+        <p class="status-line" id="status-line" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- ══════════ 空状态 ══════════ -->
+      <div class="empty-state" id="empty-state">
+        <div class="empty-icon" aria-hidden="true">🧲</div>
+        <p class="empty-title">粘贴一条磁力链接开始解析</p>
+        <p class="empty-desc">解码后会在这里分区显示：基本信息 · 文件与大小 · 追踪器 · 网页种子 · 全部参数</p>
+      </div>
+
+      <!-- ══════════ 解析结果容器 ══════════ -->
+      <div id="result-root" class="result-root" hidden>
+
+        <!-- ── 板块 2：基本信息 ── -->
+        <section class="panel panel-result" data-section="basic">
+          <div class="panel-head">
+            <h2>基本信息</h2>
+            <span class="panel-hint" id="version-badge"></span>
+          </div>
+          <dl class="field-grid" id="basic-fields"></dl>
+        </section>
+
+        <!-- ── 板块 3：追踪器 ── -->
+        <section class="panel panel-result" data-section="trackers">
+          <div class="panel-head">
+            <h2>追踪器 <span class="count-pill" id="tracker-count">0</span></h2>
+            <span class="panel-hint">Tracker（tr 参数）</span>
+          </div>
+          <ul class="tracker-list" id="tracker-list"></ul>
+          <p class="panel-empty" id="tracker-empty">该链接未包含追踪器（tr 参数），可依赖 DHT 网络查找节点。</p>
+        </section>
+
+        <!-- ── 板块 4：网页种子与其他源 ── -->
+        <section class="panel panel-result" data-section="sources">
+          <div class="panel-head">
+            <h2>网页种子与其他源</h2>
+            <span class="panel-hint">ws / xs / as 参数</span>
+          </div>
+          <div id="sources-body"></div>
+          <p class="panel-empty" id="sources-empty">该链接未包含网页种子或其他源。</p>
+        </section>
+
+        <!-- ── 板块 5：全部参数 ── -->
+        <section class="panel panel-result" data-section="params">
+          <div class="panel-head">
+            <h2>全部参数</h2>
+            <button type="button" class="btn btn-tiny" id="btn-toggle-params">展开</button>
+          </div>
+          <div class="params-body" id="params-body" hidden></div>
+        </section>
+
+      </div>
+
+      </div>
+
+      <!-- ══════════ 板块 6：历史记录 ══════════ -->
+      <section class="panel panel-history" id="panel-history">
+        <div class="panel-head">
+          <h2>解析历史 <span class="count-pill" id="history-count">0</span></h2>
+          <button type="button" class="btn btn-tiny btn-danger" id="btn-clear-history">清空历史</button>
+        </div>
+        <ul class="history-list" id="history-list"></ul>
+        <p class="panel-empty" id="history-empty">成功解析后，最近 30 条链接会保存在此电脑上。</p>
+      </section>
+
+    </main>
+
+
+  </div>
+
+  <!-- 复制成功提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/magnet.js"></script>
+  <script src="js/popup.js"></script>
+</body>
+</html>

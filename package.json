@@ -1,0 +1,17 @@
+{
+  "name": "magnet-decoder-desktop",
+  "productName": "Magnet Decoder",
+  "version": "1.0.0",
+  "private": true,
+  "description": "本地解析磁力链接的跨平台桌面应用",
+  "main": "main.js",
+  "scripts": {
+    "test": "node tools/test-magnet.js",
+    "package": "node tools/package.mjs",
+    "smoke": "node tools/smoke.cjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "playwright-core": "1.65.2"
+  }
+}
